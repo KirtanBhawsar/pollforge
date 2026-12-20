@@ -356,11 +356,21 @@ Reasoning:
 Widely used, with a simple model for a beginner.
 Exact Java and Spring Boot versions are selected in Phase 0.
 
+## ADR-019: Sprin Boot and Java Version
+
+Status: Accepted
+
+Decision:
+Spring Boot version : 4.2.1
+Java Version : 25
+
+Reasoning:
+Spring Boot version suggested by initializer.
+Java 25 is the latest LTS
+
 
 ## Decisions Requiring Finalization
 
-- Exact Java version (Phase 0)
-- Exact Spring Boot version (Phase 0)
 - Authentication mechanism (HTTP Basic vs. tokens; decided in Phase 3, token evaluation in Phase 9)
 - Voting transaction strategy (Phase 6)
 - Document storage (Phase 10)

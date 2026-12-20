@@ -22,8 +22,8 @@ Microservices are not planned for the initial application.
 
 ## 3. Technology Stack
 
-- Language: Java
-- Framework: Spring Boot
+- Language: Java 25
+- Framework: Spring Boot 4.2.1
 - Persistence: Spring Data JPA / Hibernate
 - Database: MySQL
 - Build Tool: Maven

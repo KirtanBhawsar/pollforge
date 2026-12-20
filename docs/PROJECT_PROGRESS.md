@@ -27,12 +27,12 @@
 ## 2. Current handoff checklist
 
 - [x] Upload the latest approved documentation to Claude Project Knowledge.
-- [ ] Remove or replace outdated, conflicting copies in Claude Project Knowledge.
+- [x] Remove or replace outdated, conflicting copies in Claude Project Knowledge.
 - [x] Send the final documentation-consistency verification prompt to Claude.
 - [ ] Apply any corrections actually identified by that review.
 - [ ] Confirm the documentation is synchronized and ready for implementation.
-- [ ] Open a dedicated Claude conversation: `Phase 0 | Development Environment & Git/GitHub`.
-- [ ] Begin Phase 0, Task 0.1, one task at a time.
+- [x] Open a dedicated Claude conversation: `Phase 0 | Development Environment & Git/GitHub`.
+- [x] Begin Phase 0, Task 0.1, one task at a time.
 
 ## 3. Documentation inventory
 
@@ -73,8 +73,8 @@ The local `docs/` directory contains or is intended to contain:
 
 ## 5. Phase 0 task tracker
 
-- [ ] **0.1 Environment and repository:** Verify installed tools, Git identity, GitHub account, repository, README and `.gitignore`; commit the prepared `docs/` folder so the Git copy becomes the source of truth.
-- [ ] **0.2 Spring Boot skeleton:** Generate and understand the minimal Maven-based application.
+- [x] **0.1 Environment and repository:** Verify installed tools, Git identity, GitHub account, repository, README and `.gitignore`; commit the prepared `docs/` folder so the Git copy becomes the source of truth.
+- [x] **0.2 Spring Boot skeleton:** Generate and understand the minimal Maven-based application.
 - [ ] **0.3 Local MySQL:** Create local development database and dedicated application user.
 - [ ] **0.4 Safe connectivity:** Connect Spring Boot to MySQL without committing credentials.
 - [ ] **0.5 Smoke check:** Start application and test a basic status endpoint and context-load test.
