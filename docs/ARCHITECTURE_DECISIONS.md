@@ -391,6 +391,26 @@ LTS is deferred for now.
 
 ---
 
+## ADR-021: Credential Handling
+
+Status: Accepted
+
+Alternatives:
+Used OS Environment Variable
+
+Decision:
+Environmental Variables created
+SPRING_DATASOURCE_USERNAME
+SPRING_DATASOURCE_PASSWORD
+
+Reasoning:
+Had option of using Git-ignored local properties files but the profile had to be active everywhere and also there are leakage concerns from gitignore file.
+
+Consequence:
+ddl-auto=none until Flyway in Phase 1
+
+---
+
 ## Decisions Requiring Finalization
 
 - Authentication mechanism (HTTP Basic vs. tokens; decided in Phase 3, token evaluation in Phase 9)

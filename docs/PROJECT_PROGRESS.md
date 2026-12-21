@@ -76,7 +76,7 @@ The local `docs/` directory contains or is intended to contain:
 - [x] **0.1 Environment and repository:** Verify installed tools, Git identity, GitHub account, repository, README and `.gitignore`; commit the prepared `docs/` folder so the Git copy becomes the source of truth. Completion Date : 20/12/2026
 - [x] **0.2 Spring Boot skeleton:** Generate and understand the minimal Maven-based application. Completion Date : 20/12/2026 PR - Feature/spring boot skeleton. Spring Boot Version - 4.2.1 Java - 25.
 - [x] **0.3 Local MySQL:** Create local development database and dedicated application user. Completion Date : 21/12/2026
-- [ ] **0.4 Safe connectivity:** Connect Spring Boot to MySQL without committing credentials.
+- [x] **0.4 Safe connectivity:** Connect Spring Boot to MySQL without committing credentials.
 - [ ] **0.5 Smoke check:** Start application and test a basic status endpoint and context-load test.
 - [ ] **0.6 Documentation and milestone:** Confirm setup instructions, documentation completion and appropriate Git history/tag.
 
@@ -88,7 +88,7 @@ The local `docs/` directory contains or is intended to contain:
 
 ## 7. Database status
 
-**Not started.** Local MySQL 8.0.42 running; schema pollforge and limited user pollforge_app created; 0.4 - application connectivity not started.
+**In Progress.** Local MySQL 8.0.42 running; schema pollforge and limited user pollforge_app created; 0.4 - application connectivity Completed.
 
 ## 8. Security and test status
 
