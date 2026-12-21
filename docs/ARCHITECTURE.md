@@ -39,7 +39,7 @@ com.<developer>.pollforge
 
 Proposed modules:
 
-- common
+- common 
 - geography
 - identity
 - party
@@ -51,6 +51,8 @@ Proposed modules:
 - audit
 
 These packages will be introduced incrementally.
+
+common package exist with status sub package
 
 ## 5. Application Layers
 
@@ -208,7 +210,7 @@ architecture.
 
 ### Testing Strategy
 
-- Phase 0: Basic application startup test.
+- Phase 0: Has context-load test and web-slice tests for controllers. Slice test needs no database.
 - Phase 1: Initial unit tests and GitHub Actions.
 - Phase 3: Authentication and authorization tests.
 - Phase 6: Concurrent duplicate-voting tests.

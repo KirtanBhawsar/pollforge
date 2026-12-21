@@ -411,6 +411,24 @@ ddl-auto=none until Flyway in Phase 1
 
 ---
 
+## ADR-022: API path convention
+
+Status: Accepted
+
+Alternatives:
+/api/v1/...
+
+Decision:
+use unversioned /api/... paths for now
+
+Reasoning:
+Because there are no external clients yet
+
+Consequence:
+revisit this before publishing the API
+
+---
+
 ## Decisions Requiring Finalization
 
 - Authentication mechanism (HTTP Basic vs. tokens; decided in Phase 3, token evaluation in Phase 9)
