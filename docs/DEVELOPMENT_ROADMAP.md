@@ -27,7 +27,7 @@ Build PollForge incrementally as an **educational election-management and online
 ## 3. Finalized phase sequence
 
 ### Phase 0 - Foundations
-**Status:** Not started (implementation not confirmed)  
+**Status:** In progress 
 **Objective:** Establish a reproducible backend project and repository.
 
 **Work:**
