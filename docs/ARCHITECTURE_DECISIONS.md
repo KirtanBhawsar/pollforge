@@ -356,7 +356,9 @@ Reasoning:
 Widely used, with a simple model for a beginner.
 Exact Java and Spring Boot versions are selected in Phase 0.
 
-## ADR-019: Sprin Boot and Java Version
+---
+
+## ADR-019: Spring Boot and Java Version
 
 Status: Accepted
 
@@ -368,6 +370,26 @@ Reasoning:
 Spring Boot version suggested by initializer.
 Java 25 is the latest LTS
 
+---
+
+## ADR-020: Local development database
+
+Status: Accepted
+
+Alternatives:
+Using root or old project's account.
+
+Decision:
+MySQL Version - 8.0.42
+least privilege application user - pollforge_app rather than root.
+
+Reasoning:
+MySQL Was already installed in system with important schemas from previous projects.
+
+Consequence:
+LTS is deferred for now.
+
+---
 
 ## Decisions Requiring Finalization
 

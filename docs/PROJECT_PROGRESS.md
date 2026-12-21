@@ -3,9 +3,9 @@
 **Project:** PollForge  
 **Project type:** Educational Indian election-management and online-voting simulation  
 **Development focus:** Backend first  
-**Current stage:** Planning complete; documentation review corrections applied; ready to begin Phase 0  
-**Current phase:** Phase 0 - Foundations (not started)  
-**Current implementation task:** Phase 0, Task 0.1 - Development environment and GitHub repository (not started)
+**Current stage:** Phase 0 in progress 
+**Current phase:** Phase 0 - Foundations (started)  
+**Current implementation task:** Phase 0, Task 0.4 - Connect Spring Boot to MySQL without committing credentials. (started)
 
 > **Status policy:** Mark work complete only when the developer confirms completion. A plan, recommendation, or generated document is not proof that a feature has been implemented. PollForge is not certified or authorized for real elections. Use synthetic data only.
 
@@ -29,8 +29,8 @@
 - [x] Upload the latest approved documentation to Claude Project Knowledge.
 - [x] Remove or replace outdated, conflicting copies in Claude Project Knowledge.
 - [x] Send the final documentation-consistency verification prompt to Claude.
-- [ ] Apply any corrections actually identified by that review.
-- [ ] Confirm the documentation is synchronized and ready for implementation.
+- [x] Apply any corrections actually identified by that review.
+- [x] Confirm the documentation is synchronized and ready for implementation.
 - [x] Open a dedicated Claude conversation: `Phase 0 | Development Environment & Git/GitHub`.
 - [x] Begin Phase 0, Task 0.1, one task at a time.
 
@@ -73,9 +73,9 @@ The local `docs/` directory contains or is intended to contain:
 
 ## 5. Phase 0 task tracker
 
-- [x] **0.1 Environment and repository:** Verify installed tools, Git identity, GitHub account, repository, README and `.gitignore`; commit the prepared `docs/` folder so the Git copy becomes the source of truth.
-- [x] **0.2 Spring Boot skeleton:** Generate and understand the minimal Maven-based application.
-- [ ] **0.3 Local MySQL:** Create local development database and dedicated application user.
+- [x] **0.1 Environment and repository:** Verify installed tools, Git identity, GitHub account, repository, README and `.gitignore`; commit the prepared `docs/` folder so the Git copy becomes the source of truth. Completion Date : 20/12/2026
+- [x] **0.2 Spring Boot skeleton:** Generate and understand the minimal Maven-based application. Completion Date : 20/12/2026 PR - Feature/spring boot skeleton. Spring Boot Version - 4.2.1 Java - 25.
+- [x] **0.3 Local MySQL:** Create local development database and dedicated application user. Completion Date : 21/12/2026
 - [ ] **0.4 Safe connectivity:** Connect Spring Boot to MySQL without committing credentials.
 - [ ] **0.5 Smoke check:** Start application and test a basic status endpoint and context-load test.
 - [ ] **0.6 Documentation and milestone:** Confirm setup instructions, documentation completion and appropriate Git history/tag.
@@ -84,16 +84,16 @@ The local `docs/` directory contains or is intended to contain:
 
 ## 6. Implemented application modules
 
-**None confirmed.** No Spring Boot application code, persistence entities, endpoints or business modules have been reported as completed.
+**None confirmed.** No Spring Boot application code, persistence entities, endpoints or business modules have been reported as completed. Spring Boot Skeleton exist with only Spring Web Dependency.
 
 ## 7. Database status
 
-**Not started.** Schema, Flyway migrations and local database connectivity are not yet confirmed.
+**Not started.** Local MySQL 8.0.42 running; schema pollforge and limited user pollforge_app created; 0.4 - application connectivity not started.
 
 ## 8. Security and test status
 
 - Authentication/authorization implementation: Not started.
-- Automated tests: Not started.
+- Automated tests: default context load test passes (via mvn verify) and DB User follows least privilege.
 - GitHub Actions CI: Not started.
 - Voting privacy or integrity testing: Not started.
 - Threat model: Not started.
@@ -103,9 +103,9 @@ The local `docs/` directory contains or is intended to contain:
 ## 9. Git/GitHub status
 
 - Git and GitHub mentoring instructions: Configured in Claude.
-- Local Git installation: Not yet verified.
-- GitHub repository: Not yet confirmed.
-- Default branch, commits, pull requests and tags: Not yet confirmed.
+- Local Git installation: verified.
+- GitHub repository: Exists.
+- Default branch main, PR Merged, no tags.
 - Planned workflow: GitHub Flow with feature branches, small commits, reviews, pull requests and meaningful milestones.
 
 ## 10. Decisions, limitations and open checks
@@ -120,6 +120,7 @@ The local `docs/` directory contains or is intended to contain:
 
 **Known limitations:**
 - PollForge remains an educational simulation; it is not suitable for actual government elections on the basis of the roadmap alone.
+- local MySQL 8.0.42, near its end of life in 2026, upgrade to current LTS is deferred
 - A separate ballot table does not, by itself, guarantee vote secrecy or unlinkability.
 - Phase 2 temporarily includes unprotected local-only simulation workflows; they must not be publicly exposed and must be protected in Phase 3.
 
@@ -148,4 +149,4 @@ After each confirmed task or phase, record:
 **First:** Re-upload the corrected documentation to Claude Project Knowledge (replacing older copies) and confirm each file exists once.  
 **Then:** Open the Phase 0 conversation and begin Task 0.1. Claude should ask only for missing environment-specific facts needed for that task and guide implementation step by step.
 
-**Last verified update:** Documentation review corrections applied; no application development completion has been confirmed.
+**Last verified update:** Document updated on 21/12/2026 with phase 0.3 completion status.

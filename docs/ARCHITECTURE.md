@@ -25,14 +25,11 @@ Microservices are not planned for the initial application.
 - Language: Java 25
 - Framework: Spring Boot 4.2.1
 - Persistence: Spring Data JPA / Hibernate
-- Database: MySQL
+- Database: MySQL 8.0.42
 - Build Tool: Maven
 - API Style: REST
 - Version Control: Git
 - Repository Hosting: GitHub
-
-Specific technology versions will be selected
-during Phase 0.
 
 ## 4. Package Organization
 
