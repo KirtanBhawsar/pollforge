@@ -35,6 +35,8 @@ Thumbs.db
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+application-local.properties
+*-local.propersties.
 
 ### STS ###
 .apt_generated
