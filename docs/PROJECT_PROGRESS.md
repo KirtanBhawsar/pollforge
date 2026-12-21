@@ -5,7 +5,7 @@
 **Development focus:** Backend first  
 **Current stage:** Phase 0 in progress 
 **Current phase:** Phase 0 - Foundations (started)  
-**Current implementation task:** Phase 0, Task 0.4 - Connect Spring Boot to MySQL without committing credentials. (started)
+**Current implementation task:** Phase 0, Task 0.6 - Confirm setup instructions, documentation completion and appropriate Git history/tag. (started)
 
 > **Status policy:** Mark work complete only when the developer confirms completion. A plan, recommendation, or generated document is not proof that a feature has been implemented. PollForge is not certified or authorized for real elections. Use synthetic data only.
 
@@ -76,24 +76,25 @@ The local `docs/` directory contains or is intended to contain:
 - [x] **0.1 Environment and repository:** Verify installed tools, Git identity, GitHub account, repository, README and `.gitignore`; commit the prepared `docs/` folder so the Git copy becomes the source of truth. Completion Date : 20/12/2026
 - [x] **0.2 Spring Boot skeleton:** Generate and understand the minimal Maven-based application. Completion Date : 20/12/2026 PR - Feature/spring boot skeleton. Spring Boot Version - 4.2.1 Java - 25.
 - [x] **0.3 Local MySQL:** Create local development database and dedicated application user. Completion Date : 21/12/2026
-- [x] **0.4 Safe connectivity:** Connect Spring Boot to MySQL without committing credentials.
-- [ ] **0.5 Smoke check:** Start application and test a basic status endpoint and context-load test.
+- [x] **0.4 Safe connectivity:** Connect Spring Boot to MySQL without committing credentials. Completion Date : 21/12/2026 PR - Feature/mysql connectivity
+- [x] **0.5 Smoke check:** Start application and test a basic status endpoint and context-load test. Completion Date : 21/12/2026 PR - Feature/status endpoint
 - [ ] **0.6 Documentation and milestone:** Confirm setup instructions, documentation completion and appropriate Git history/tag.
 
 **Phase 0 exit criteria:** The application is reproducibly runnable after cloning, the endpoint responds, the local database connection works, documentation explains setup, and no credentials or real identity data appear in Git history.
 
 ## 6. Implemented application modules
 
-**None confirmed.** No Spring Boot application code, persistence entities, endpoints or business modules have been reported as completed. Spring Boot Skeleton exist with only Spring Web Dependency.
+**Exist Now.** StatusController and StatusResponse in common.status; No business module, entity pr database table exist yet.
 
 ## 7. Database status
 
-**In Progress.** Local MySQL 8.0.42 running; schema pollforge and limited user pollforge_app created; 0.4 - application connectivity Completed.
+**In Progress.** Local MySQL 8.0.42 running; schema pollforge and limited user pollforge_app created; 0.4 - application connectivity Completed. Credentials supplied through environment variables. ddl-auto=none. No tables yet.
 
 ## 8. Security and test status
 
 - Authentication/authorization implementation: Not started.
-- Automated tests: default context load test passes (via mvn verify) and DB User follows least privilege.
+- Automated tests: context load test and new we-slice test passes (via mvn verify) and DB User follows least privilege.
+- CI: Not started
 - GitHub Actions CI: Not started.
 - Voting privacy or integrity testing: Not started.
 - Threat model: Not started.
@@ -105,7 +106,7 @@ The local `docs/` directory contains or is intended to contain:
 - Git and GitHub mentoring instructions: Configured in Claude.
 - Local Git installation: verified.
 - GitHub repository: Exists.
-- Default branch main, PR Merged, no tags.
+- Default branch main, 4 PR Merged, no tags.
 - Planned workflow: GitHub Flow with feature branches, small commits, reviews, pull requests and meaningful milestones.
 
 ## 10. Decisions, limitations and open checks
@@ -121,6 +122,8 @@ The local `docs/` directory contains or is intended to contain:
 **Known limitations:**
 - PollForge remains an educational simulation; it is not suitable for actual government elections on the basis of the roadmap alone.
 - local MySQL 8.0.42, near its end of life in 2026, upgrade to current LTS is deferred
+- The context-load test needs a running local MySQL and the environment variables, until Phase 1 introduces a dedicated test schema and a CI database service (ADR-008).
+- The status endpoint is currently unprotected. When Phase 3 adds Spring Security, decide deliberately whether it stays public. By default, Spring Security will lock down everything, including this endpoint.
 - A separate ballot table does not, by itself, guarantee vote secrecy or unlinkability.
 - Phase 2 temporarily includes unprotected local-only simulation workflows; they must not be publicly exposed and must be protected in Phase 3.
 
@@ -146,7 +149,7 @@ After each confirmed task or phase, record:
 
 ## 12. Next action
 
-**First:** Re-upload the corrected documentation to Claude Project Knowledge (replacing older copies) and confirm each file exists once.  
-**Then:** Open the Phase 0 conversation and begin Task 0.1. Claude should ask only for missing environment-specific facts needed for that task and guide implementation step by step.
+**First:** Start task 0.6
+**Then:** close phase 0
 
-**Last verified update:** Document updated on 21/12/2026 with phase 0.3 completion status.
+**Last verified update:** Document updated on 21/12/2026 with phase 0.5 completion status.
