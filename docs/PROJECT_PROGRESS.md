@@ -155,3 +155,61 @@ After each confirmed task or phase, record:
 **Last verified update:** Document updated on 22/12/2026 with Phase 0 completion status.
 
 ## 13. Phase 0 milestone summary
+
+# Phase 0: Foundations (Complete)
+
+**Objective met:** a reproducible backend project and repository, runnable after cloning, with documentation that explains setup.
+
+**Completed tasks**
+
+| Task | Result |
+| --- | --- |
+| 0.1 | Development environment (JDK, Git, IntelliJ, API client) and the GitHub repository; `.gitignore`, README and the eight documents in `docs/` |
+| 0.2 | Maven-based Spring Boot skeleton (Spring Boot 4.2.1, Java 25), with Spring Web only |
+| 0.3 | Local MySQL 8.0.42: `pollforge` schema (`utf8mb4`) and the limited `pollforge_app` user, with privileges only on that schema |
+| 0.4 | Safe connectivity: JPA and MySQL driver dependencies, URL in `application.properties`, credentials only in environment variables, `ddl-auto=none` |
+| 0.5 | Status endpoint with a response DTO, plus web-slice tests that need no database |
+| 0.6 | README with setup instructions, tested from a fresh clone; full-history secret scan; MIT license; tag and release |
+
+**Important architectural decisions in force**
+
+-   Modular monolith, package-by-feature (ADR-001, ADR-002).
+-   Hibernate/JPA with MySQL (ADR-003); Maven (ADR-018); Spring Boot 4.2.1 and Java 25 (ADR-019).
+-   Least-privilege local database user, not `root` (ADR-020).
+-   Credentials supplied through environment variables, never committed (ADR-021).
+-   Unversioned `/api/...` paths for now, to be revisited before publishing the API (ADR-022).
+-   MIT license (ADR-023).
+-   DTOs rather than entities in APIs (ADR-014), applied from the first endpoint.
+
+**Classes and packages implemented:** `common.status` containing `StatusResponse` (a record) and `StatusController`. There are no business modules, entities or tables yet.
+
+**Database changes:** none beyond the empty `pollforge` schema and the `pollforge_app` account. No tables, and no Flyway yet.
+
+**Tests:** the context-load test (needs MySQL and the environment variables) and the `StatusControllerTest` web-slice tests (need neither). `mvnw verify` passes. `3`
+
+**Git:** one repository, `main` as the stable branch, GitHub Flow with feature branches and PRs, `6` PRs merged, tag `phase-0-complete`, and a pre-release on GitHub.
+
+**Known issues and limitations**
+
+-   The local MySQL is 8.0.42, which is at or near end of life. An upgrade to a current LTS release is deferred.
+-   The context-load test depends on a local MySQL and the environment variables until a dedicated test schema and a CI database service arrive (ADR-008).
+-   The status endpoint is unprotected. When Phase 3 adds Spring Security, decide deliberately whether it stays public.
+-   There is no CI yet, so nothing automatically builds your pull requests.
+-   None of the real-world electoral rules (ER-001 to ER-007) is verified yet. The register says they're verified when the phase that implements them is planned.
+-   ADR-017 (voter constituency level) is still Proposed.
+-   PollForge remains an educational simulation, with synthetic data only.
+
+**Technical debt:** no automated build, no separate test schema, and no schema migration tool.
+
+**Pending:** all of Phases 1-12.
+
+**Recommended next task:** Phase 1, Task 1.1.
+
+# Phase 1 preview
+
+Phase 1 is "Geography, persistence foundations and first CI". By its end you'll have a complete State and Constituency REST API (create, read, update and delete), with validation, consistent error responses and your first database tables. Four new ideas arrive:
+
+1.  **JPA entities and relationships** (a State has many Constituencies).
+2.  **Flyway migrations**, where you write the SQL files that create your tables, and Hibernate switches from `none` to `validate`. Boot 4 needs the Flyway starter, as I mentioned.
+3.  **Centralized error handling**, so invalid or duplicate requests return controlled errors.
+4.  **A first GitHub Actions workflow**, which builds and tests your code against a MySQL service on every push. This closes the "no CI" and "test database" debts.

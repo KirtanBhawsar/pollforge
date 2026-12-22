@@ -45,7 +45,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Suggested work items:** 0.1 environment and repository; 0.2 project skeleton; 0.3 MySQL setup; 0.4 safe database configuration; 0.5 endpoint and smoke test; 0.6 documentation and initial milestone.
 
 ### Phase 1 - Geography, persistence foundations and first CI
-**Status:** Started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Objective:** A complete State/Constituency REST API vertical slice.
 
 **Work:**
@@ -62,7 +62,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Verification point:** Confirm the constituency hierarchy against official sources before treating it as a faithful representation of Indian election geography.
 
 ### Phase 2 - Users and voter registration
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Objective:** Manage voter onboarding and administrator review.
 
 **Work:**
@@ -79,7 +79,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Evidence of completion:** Registration and review workflows pass validations and transition tests; temporary access-control gap is documented.
 
 ### Phase 3 - Basic authentication and authorization
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Objective:** Replace the temporary unprotected workflows with authenticated, role-appropriate access.
 
 **Work:**
@@ -95,7 +95,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Evidence of completion:** Unauthorized operations are rejected; approved user and administrator permissions work as intended; credentials are not logged or committed.
 
 ### Phase 4 - Elections and Contests
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Objective:** Represent elections with constituency-specific contests and voting schedules.
 
 **Work:** Election, Contest, election type, status and timing rules; create/manage contests; validate geography against election type; use injectable clock for time-sensitive tests.
@@ -105,7 +105,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Evidence of completion:** Correct contest creation and election-open/closed determination, including boundary-time tests.
 
 ### Phase 5 - Parties, candidates and nominations
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Objective:** Produce valid candidate lists for contests.
 
 **Work:** Party application and approval; separate recognition classification; candidate approval; nominations for approved-party candidates or independents; nomination acceptance/rejection and eligibility rules.
@@ -117,7 +117,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Verification point:** Real-world nomination, party recognition and candidate-eligibility rules remain distinct from prototype simplifications.
 
 ### Phase 6 - Voting and initial assurance
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Objective:** Implement a synthetic-data voting prototype with basic integrity controls and explicit limitations.
 
 **Work:**
@@ -137,7 +137,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Important:** “Assurance Level 1” is a working project checkpoint label, **not an established certification**. Its exact criteria must be explicitly written and approved before claiming it is met.
 
 ### Phase 7 - Results and publication
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Objective:** Publish aggregate results to the public under controlled lifecycle rules.
 
 **Work:** Contest-level aggregation, election results, winning-candidate calculation, ties/exception handling, publication gate, public read-only APIs.
@@ -149,7 +149,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Milestone:** Educational MVP complete; not a real-election-ready system.
 
 ### Phase 8 - Quality hardening
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Work:** API pagination, API documentation, responsible logging, review of test coverage and CI-gated branch protection.
 
 **Learn:** API maintainability, diagnostics, coverage interpretation and pull request quality gates.
@@ -157,7 +157,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Evidence of completion:** Documented APIs, meaningful test checks and enforced repository quality controls as supported by the repository settings.
 
 ### Phase 9 - Security hardening
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Work:** Evaluate token-based authentication, add appropriate rate limiting and lockout, method-level security, CORS review, improved secrets handling and dependency scanning.
 
 **Learn:** threat-based security controls and session/token tradeoffs.
@@ -165,7 +165,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Evidence of completion:** Security controls are documented and verified with negative-path tests; remaining security gaps are explicitly tracked.
 
 ### Phase 10 - Documents and photos
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Work:** Synthetic document workflows, safe upload handling, type/size validation, protected retrieval, storage decisions, retention/deletion and encryption review.
 
 **Learn:** untrusted file handling and sensitive data lifecycle management.
@@ -173,7 +173,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Evidence of completion:** Unauthorized file access and malformed inputs are rejected; no real identity documents are used in development.
 
 ### Phase 11 - Audit, advanced concurrency and privacy review
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Work:** Administrator audit trail, locking and state-change races, vote/participation correlation analysis, validation of **assurance Level 2** criteria.
 
 **Learn:** advanced transactions, timing risks, audit integrity, privacy threat modeling.
@@ -183,7 +183,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Important:** “Assurance Level 2” is a project-internal checkpoint, not a government or independent certification.
 
 ### Phase 12 - Production readiness engineering
-**Status:** Not started  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
 **Work:** Docker, local test schema, controlled continuous delivery, monitoring, performance testing and tuning, caching only when justified, deployment and operational documentation.
 
 **Learn:** reliable builds, environment separation, observability, performance and incident readiness.

@@ -335,7 +335,7 @@ The first milestone is to establish the development roadmap and a simple working
 
 ### Project Status
 
-Status: Planning
+Status: [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)
 
 ### Development Approach
 
