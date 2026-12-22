@@ -429,6 +429,24 @@ revisit this before publishing the API
 
 ---
 
+## ADR-023: LICENSE
+
+Status: Accepted
+
+Alternatives:
+No License
+
+Decision:
+MIT License chosen
+
+Reasoning:
+It is better than no License and provides rights for commercial use.
+
+Consequence:
+The project can now be commercially used with License details.
+
+---
+
 ## Decisions Requiring Finalization
 
 - Authentication mechanism (HTTP Basic vs. tokens; decided in Phase 3, token evaluation in Phase 9)
