@@ -106,7 +106,7 @@ The local `docs/` directory contains or is intended to contain:
 - Git and GitHub mentoring instructions: Configured in Claude.
 - Local Git installation: verified.
 - GitHub repository: Exists.
-- Default branch main, 4 PR Merged, no tags.
+- Default branch main, 6 PR Merged, 'phase-0-complete' tag with release 'Phase 0: Foundations'.
 - Planned workflow: GitHub Flow with feature branches, small commits, reviews, pull requests and meaningful milestones.
 
 ## 10. Decisions, limitations and open checks
@@ -149,7 +149,9 @@ After each confirmed task or phase, record:
 
 ## 12. Next action
 
-**First:** Start Phase 1 Geography, persistence foundations and first CI
+**First:** Begin Phase 1 Geography, persistence foundations and first CI
 **Then:** Start task 1.1
 
 **Last verified update:** Document updated on 22/12/2026 with Phase 0 completion status.
+
+## 13. Phase 0 milestone summary
