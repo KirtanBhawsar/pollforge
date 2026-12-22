@@ -322,7 +322,7 @@ Correctness, maintainability, and election integrity should take precedence over
 
 Current status: Planning and architectural design.
 
-Backend implementation: Not started.
+Backend implementation: Started.
 
 Frontend implementation: Deferred.
 

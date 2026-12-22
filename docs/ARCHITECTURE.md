@@ -35,7 +35,7 @@ Microservices are not planned for the initial application.
 
 Proposed base package:
 
-com.<developer>.pollforge
+com.india.pollforge
 
 Proposed modules:
 

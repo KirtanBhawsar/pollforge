@@ -56,7 +56,7 @@ The local `docs/` directory contains or is intended to contain:
 | Phase | Name | Status |
 | --- | --- | --- |
 | 0 | Foundations | Completed|
-| 1 | Geography, persistence foundations and first CI | Not started |
+| 1 | Geography, persistence foundations and first CI | Started |
 | 2 | Users and voter registration | Not started |
 | 3 | Basic authentication and authorization | Not started |
 | 4 | Elections and contests | Not started |
@@ -195,6 +195,7 @@ For each task:
 -   None of the real-world electoral rules (ER-001 to ER-007) is verified yet. The register says they're verified when the phase that implements them is planned.
 -   ADR-017 (voter constituency level) is still Proposed.
 -   PollForge remains an educational simulation, with synthetic data only.
+- Geography write endpoints are unprotected until Phase 3, so run the app only locally.
 
 **Technical debt:** no automated build, no separate test schema, and no schema migration tool.
 
@@ -210,3 +211,16 @@ Phase 1 is "Geography, persistence foundations and first CI". By its end you'll 
 2.  **Flyway migrations**, where you write the SQL files that create your tables, and Hibernate switches from `none` to `validate`. Boot 4 needs the Flyway starter, as I mentioned.
 3.  **Centralized error handling**, so invalid or duplicate requests return controlled errors.
 4.  **A first GitHub Actions workflow**, which builds and tests your code against a MySQL service on every push. This closes the "no CI" and "test database" debts.
+
+## 14. Phase 1 task tracker
+
+- [x] **1.1 Electoral verification:** Read official ECI and legal sources, record ER-003, settle ADR-017, fix the document issues and add a Phase 1 tracker.
+- [ ] **1.2 Geography design:** On paper: fields, relationships, uniqueness and delete rules, endpoints and status codes.
+- [ ] **1.3 Test database and Flyway setup:** Add a test schema and test profile, add Flyway, switch to `ddl-auto=validate`.
+- [ ] **1.4 First CI workflow:** Build and test every pull request against a MySQL service.
+- [ ] **1.5 State persistence:** First migration, entity and repository.
+- [ ] **1.6 State API:** DTOs, validation, service and CRUD endpoints.
+- [ ] **1.7 Error handling:** Consistent responses for invalid input, missing records and duplicates.
+- [ ] **1.8 Constituency persistence:** Migration, entity and the link to State.
+- [ ] **1.9 Constituency API:** CRUD, reusing the error handling, including parent-child rules.
+- [ ] **1.10 Phase closure:** Reconcile documents, write the milestone summary, tag and sync Project Knowledge.
