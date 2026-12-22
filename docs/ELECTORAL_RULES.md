@@ -133,7 +133,7 @@ Restrict each voter to the appropriate
 constituency-specific contest.
 
 Needed by:
-Phase 1 (hierarchy) and Phase 4
+Phase 2 and Phase 4
 
 Related simplification:
 SIM-001
@@ -277,6 +277,45 @@ Phase 7
 
 Related simplification:
 SIM-007
+
+Implementation:
+Not started.
+
+---
+
+## Rule ER-008: Constituency hierarchy
+
+Topic:
+How the constituencies relate to each other.
+
+Scope:
+Assembly Constituency must fall wholly within one Parliamentary constituency, and that for this Act "State" includes a Union territory having a Legislative Assembly.
+
+Real-world rule:
+Every Assembly Constituency to fall wholly within one Parliamentary constituency.
+
+Official source:
+Delimitation Act, 2026
+https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedLoksabha/1591222026100549AM.pdf?source=legislation
+
+Legal reference:
+Section : 9(1)(b) of Delimitation Act, 2026
+Section : 9(1)(b) of Delimitation Act, 2002
+
+Date accessed:
+22/12/2026
+
+Status:
+Verified
+
+PollForge Proposal:
+Each Assembly Constituency belongs to exactly one Parliamentary Constituency, and only States and UTs with assemblies are supported
+
+Needed by:
+Phase 1
+
+Related simplification:
+SIM-008
 
 Implementation:
 Not started.

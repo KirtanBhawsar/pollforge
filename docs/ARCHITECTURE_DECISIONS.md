@@ -329,19 +329,18 @@ recognition (see ER-004 and SIM-003).
 
 ## ADR-017: Voter Constituency Level
 
-Status: Proposed
+Status: Accepted
 
 Context:
-Assembly constituencies are expected to nest within
-parliamentary constituencies (to be verified, ER-003).
+Assembly constituencies must fall wholly within
+parliamentary constituencies (verified by ER-008).
 
 Decision:
 Store a voter's constituency at the lowest (assembly) level
 and derive the parent constituency.
 
 Consequences:
-Becomes Accepted only after ER-003 is verified.
-Revisit if the verified rules differ.
+Every Assembly Constituency record needs exactly one parent Parliamentary Constituency, so a voter's Parliamentary Constituency is never stored separate UTs without a Legislative Assembly are out of scope(SIM-008). revisit if the rule changes.
 
 ---
 
@@ -396,7 +395,7 @@ LTS is deferred for now.
 Status: Accepted
 
 Alternatives:
-Used OS Environment Variable
+Properties file
 
 Decision:
 Environmental Variables created

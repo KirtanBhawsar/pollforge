@@ -1,6 +1,6 @@
 # PollForge - Development Roadmap
 
-**Status:** Approved planning baseline, based on the revised Claude roadmap supplied by the developer  
+**Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)   
 **Current stage:** Phase 1 Geography, persistence foundations and first CI   
 **Approach:** Backend first; modular monolith; Java, Spring Boot, Spring Data JPA/Hibernate, MySQL, Maven; Git/GitHub from Day 1  
 **Who writes the code:** The developer. Claude provides architectural guidance, task planning and review, not unsolicited implementation code.
@@ -184,7 +184,7 @@ Build PollForge incrementally as an **educational election-management and online
 
 ### Phase 12 - Production readiness engineering
 **Status:** [Refer PROJECT_PROGRESS file to see status](PROJECT_PROGRESS.md)  
-**Work:** Docker, local test schema, controlled continuous delivery, monitoring, performance testing and tuning, caching only when justified, deployment and operational documentation.
+**Work:** Docker, Testcontainers, controlled continuous delivery, monitoring, performance testing and tuning, caching only when justified, deployment and operational documentation.
 
 **Learn:** reliable builds, environment separation, observability, performance and incident readiness.
 
@@ -217,7 +217,6 @@ The documents above should be kept version-controlled in GitHub. Upload/update t
 
 ## 6. Open planning items (not permission to block Phase 0)
 
-- Confirm exact JDK/Spring Boot versions and development tooling during Phase 0.
 - Define the precise meaning and acceptance criteria for project-internal assurance Levels 1 and 2.
 - Confirm election geography, registration eligibility, nomination rules and result rules against official electoral sources as modules are introduced.
 - Choose an appropriate authentication mechanism in Phase 3; evaluate token-based alternatives in Phase 9.
@@ -225,4 +224,4 @@ The documents above should be kept version-controlled in GitHub. Upload/update t
 
 ## 7. Immediate next step
 
-**Start Phase 1, Task 1.1:** 
+**Start Phase 1, Task 1.1: Electoral verification** 
