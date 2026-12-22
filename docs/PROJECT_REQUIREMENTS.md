@@ -301,6 +301,7 @@ Resilience.
 Additional security controls.
 
 Phase assignments for these topics are defined in DEVELOPMENT_ROADMAP.md.
+
 15. IMPORTANT LONG-TERM REQUIREMENTS
 
 PollForge must remain extensible.

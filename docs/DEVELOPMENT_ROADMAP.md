@@ -199,7 +199,7 @@ Build PollForge incrementally as an **educational election-management and online
 5. Run relevant tests and review failures.
 6. Ask Claude for a code/design review without automatic rewrite.
 7. Commit coherent changes, open a pull request, self-review and merge after checks pass.
-8. Update `docs/PROJECT_PROGRESS.md`, `docs/ARCHITECTURE_DECISIONS.md` and other impacted docs.
+8. Update the documents as per the update policy in PROJECT PROGRESS file. [Refer PROJECT_PROGRESS file to see update policy](PROJECT_PROGRESS.md)
 9. Mark the task done only after verification; tag meaningful milestones when appropriate.
 
 ## 5. Documentation and source of truth

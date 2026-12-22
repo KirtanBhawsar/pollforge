@@ -138,14 +138,11 @@ For each task:
 6. Merge only when checks and review are satisfactory.
 7. Update this file, the decision log and other affected documents.
 
-After each confirmed task or phase, record:
-- Completion date (when known)
-- What was actually implemented
-- Relevant classes, modules or endpoints
-- Tests executed and results
-- GitHub Issue, branch, PR and commit references (when available)
-- Newly introduced limitations or technical debt
-- Next smallest actionable task
+| Tier | When | What |
+| --- | --- | --- |
+| **1\. With the code** | In the *same PR* as the task | Tick the task in the `PROJECT_PROGRESS.md` tracker with a date, and nothing else. No separate docs PR. |
+| **2\. At the moment of the decision** | When you make a significant choice, or when something stops being true | A short ADR (a few lines is fine), plus any other document that would now be **wrong**: `ASSURANCE.md` for security and privacy claims, `ELECTORAL_RULES.md` and `SIMPLIFICATIONS.md` when you verify a rule or add a simplification, `PROJECT_REQUIREMENTS.md` if a requirement changes. |
+| **3\. At the end of a phase** | Phase closure | Full reconciliation: the milestone summary, `ARCHITECTURE.md` (packages, testing strategy), roadmap status, known limitations, then the tag, then **Sync now** in Project Knowledge. |
 
 ## 12. Next action
 
