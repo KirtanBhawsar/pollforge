@@ -1,7 +1,7 @@
 # PollForge - Development Roadmap
 
 **Status:** Approved planning baseline, based on the revised Claude roadmap supplied by the developer  
-**Current stage:** Documentation and preparation; implementation not yet confirmed  
+**Current stage:** Phase 1 Geography, persistence foundations and first CI   
 **Approach:** Backend first; modular monolith; Java, Spring Boot, Spring Data JPA/Hibernate, MySQL, Maven; Git/GitHub from Day 1  
 **Who writes the code:** The developer. Claude provides architectural guidance, task planning and review, not unsolicited implementation code.
 
@@ -27,7 +27,7 @@ Build PollForge incrementally as an **educational election-management and online
 ## 3. Finalized phase sequence
 
 ### Phase 0 - Foundations
-**Status:** In progress 
+**Status:** Completed 
 **Objective:** Establish a reproducible backend project and repository.
 
 **Work:**
@@ -45,7 +45,7 @@ Build PollForge incrementally as an **educational election-management and online
 **Suggested work items:** 0.1 environment and repository; 0.2 project skeleton; 0.3 MySQL setup; 0.4 safe database configuration; 0.5 endpoint and smoke test; 0.6 documentation and initial milestone.
 
 ### Phase 1 - Geography, persistence foundations and first CI
-**Status:** Not started  
+**Status:** Started  
 **Objective:** A complete State/Constituency REST API vertical slice.
 
 **Work:**
@@ -225,4 +225,4 @@ The documents above should be kept version-controlled in GitHub. Upload/update t
 
 ## 7. Immediate next step
 
-**Start Phase 0, Task 0.1: development environment and GitHub repository.** Check actual installed tools and operating system, create the initial repository, and verify `.gitignore`, README and documentation. Do not mark this task complete until the developer reports and verifies the result.
+**Start Phase 1, Task 1.1:** 
