@@ -78,6 +78,16 @@ Related electoral rule(s): ER-007
 
 Status: Planned (Phase 7)
 
+### SIM-008: limited geographic coverage.
+
+- Description: PollForge supports only States and UTs with legislative assemblies, and starts with sample data for two States.
+- Reason: every voter can then link to one AC, and a small dataset is enough to test the hierarchy.
+- Difference from real rules: India also has UTs without assemblies, and they are still represented in the Lok Sabha. PollForge leaves them out.
+- Related rules: ER-008.
+- Affected modules: geography now; voter registration, elections and voting later.
+- Future enhancement: allow a direct PC link where there is no AC, and load more States.
+- Status: Planned (Phase 1).
+
 ## Recording New Simplifications
 
 Each new simplification should identify:
