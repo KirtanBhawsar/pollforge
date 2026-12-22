@@ -3,9 +3,9 @@
 **Project:** PollForge  
 **Project type:** Educational Indian election-management and online-voting simulation  
 **Development focus:** Backend first  
-**Current stage:** Phase 0 in progress 
-**Current phase:** Phase 0 - Foundations (started)  
-**Current implementation task:** Phase 0, Task 0.6 - Confirm setup instructions, documentation completion and appropriate Git history/tag. (started)
+**Current stage:** Phase 0 completed 
+**Current phase:** Phase 1 - Geography, persistence foundations and first CI (started)  
+**Current implementation task:** Phase 1, Task 1.1 (started)
 
 > **Status policy:** Mark work complete only when the developer confirms completion. A plan, recommendation, or generated document is not proof that a feature has been implemented. PollForge is not certified or authorized for real elections. Use synthetic data only.
 
@@ -55,7 +55,7 @@ The local `docs/` directory contains or is intended to contain:
 
 | Phase | Name | Status |
 | --- | --- | --- |
-| 0 | Foundations | Not started |
+| 0 | Foundations | Completed|
 | 1 | Geography, persistence foundations and first CI | Not started |
 | 2 | Users and voter registration | Not started |
 | 3 | Basic authentication and authorization | Not started |
@@ -78,9 +78,9 @@ The local `docs/` directory contains or is intended to contain:
 - [x] **0.3 Local MySQL:** Create local development database and dedicated application user. Completion Date : 21/12/2026
 - [x] **0.4 Safe connectivity:** Connect Spring Boot to MySQL without committing credentials. Completion Date : 21/12/2026 PR - Feature/mysql connectivity
 - [x] **0.5 Smoke check:** Start application and test a basic status endpoint and context-load test. Completion Date : 21/12/2026 PR - Feature/status endpoint
-- [ ] **0.6 Documentation and milestone:** Confirm setup instructions, documentation completion and appropriate Git history/tag.
+- [x] **0.6 Documentation and milestone:** Confirm setup instructions, documentation completion and appropriate Git history/tag.
 
-**Phase 0 exit criteria:** The application is reproducibly runnable after cloning, the endpoint responds, the local database connection works, documentation explains setup, and no credentials or real identity data appear in Git history.
+**Phase 0 exit criteria:** The application is reproducibly running after cloning, the endpoint responding, the local database connection working, documentation explains setup, and no credentials or real identity data appear in Git history.
 
 ## 6. Implemented application modules
 
@@ -149,7 +149,7 @@ After each confirmed task or phase, record:
 
 ## 12. Next action
 
-**First:** Start task 0.6
-**Then:** close phase 0
+**First:** Start Phase 1 Geography, persistence foundations and first CI
+**Then:** Start task 1.1
 
-**Last verified update:** Document updated on 21/12/2026 with phase 0.5 completion status.
+**Last verified update:** Document updated on 22/12/2026 with Phase 0 completion status.
