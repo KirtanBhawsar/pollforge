@@ -215,7 +215,7 @@ Phase 1 is "Geography, persistence foundations and first CI". By its end you'll 
 ## 14. Phase 1 task tracker
 
 - [x] **1.1 Electoral verification:** Read official ECI and legal sources, record ER-003, settle ADR-017, fix the document issues and add a Phase 1 tracker.
-- [ ] **1.2 Geography design:** On paper: fields, relationships, uniqueness and delete rules, endpoints and status codes.
+- [x] **1.2 Geography design:** On paper: fields, relationships, uniqueness and delete rules, endpoints and status codes.
 - [ ] **1.3 Test database and Flyway setup:** Add a test schema and test profile, add Flyway, switch to `ddl-auto=validate`.
 - [ ] **1.4 First CI workflow:** Build and test every pull request against a MySQL service.
 - [ ] **1.5 State persistence:** First migration, entity and repository.
