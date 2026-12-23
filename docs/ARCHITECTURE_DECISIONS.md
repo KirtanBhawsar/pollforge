@@ -446,6 +446,54 @@ The project can now be commercially used with License details.
 
 ---
 
+## ADR-024: Geography model and data loading
+
+Status: Accepted
+
+Context:
+PollForge needs to represent States, UTs and two levels of constituency.
+
+Alternatives:
+Separate State and UT Models
+Separate Assembly and Parliamentary Constituency Models
+
+Decision:
+Single State model with State and UT types
+Single Constituency Model with Assembly and Parliamentary types and optional Parent field
+An AC requires a parent PC in the same State, and a PC has none
+Add Goa and Delhi through a Flyway migration
+
+Reasoning:
+Both state and UT has same fields and duplication can increase rework.
+Both Assembly and Parliamentary Constituencies can point to any contest and has structure according to the Architecture
+A Contest (ADR-005) can point to one Constituency model, whichever its type.
+
+Consequence:
+Simpler Structure which adheres to the Documentation.
+The service and database must enforce the parent rules, type and State are fixed after creation, and tests use made-up names.
+
+---
+
+## ADR-025: Error responses for APIs
+
+Status: Accepted
+
+Context: all endpoints need consistent error responses.
+
+Alternatives:
+Creating own error body for each type of error
+
+Decision:
+ProblemDetail, Spring's inbuilt model will be used
+
+Reasoning:
+ProblemDetail follows a published web standard (RFC 9457), so it's more than a Spring convention.
+
+Consequence:
+No need to  create separate bodies but still have to write central error handling that picks the status and message, and adds details about invalid fields and Spring's own implementation is there for ProblemDetail
+
+---
+
 ## Decisions Requiring Finalization
 
 - Authentication mechanism (HTTP Basic vs. tokens; decided in Phase 3, token evaluation in Phase 9)
