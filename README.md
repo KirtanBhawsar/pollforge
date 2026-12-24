@@ -17,10 +17,20 @@ JDK 25, MySQL running locally, git.
 - Login to MySQL on terminal using mysql -u root -p and enter the password.
 - Create a user named pollforge_app using command CREATE USER 'pollforge_app'@'localhost' IDENTIFIED BY '<enter_strong_password>'; 
 - Grant privileges using GRANT ALL PRIVILEGES ON pollforge.* TO 'pollforge_app'@'localhost';
+- Set the DB URL in application.properties file.
 - Test by logging in again using the credentials for this user.
+
+# Flyway DB setup
+- Create a schema named 'pollforge_test' with utf8mb character set specification.
+- Grant pollforge_app user all privilages for pollforge_test as in pollforge schema.
+- create a migration folder in src/main/resources/db/
+- create application-test.properties file in src/test/resources/ and set the test DB URL.
+- run mvnw verify command and all tests should pass.
+- run the context-load test and check logs
 
 # Configuration
 - Create 2 environment variables 'SPRING_DATASOURCE_USERNAME' with value 'pollforge_app'' & 'SPRING_DATASOURCE_PASSWORD' '<enter_the_password_created_for_this_user_in_database>'in user variables section in your System's environment variables.
+- In application.properties file set the URL
 - Never Commit the credentials.
 
 # How to run the application Run
