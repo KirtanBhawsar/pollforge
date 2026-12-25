@@ -1,4 +1,4 @@
-package com.india.pollforge.geography;
+package com.india.pollforge.geography.state;
 
 public enum StateType {
     STATE, UNION_TERRITORY
