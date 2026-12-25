@@ -218,7 +218,7 @@ Phase 1 is "Geography, persistence foundations and first CI". By its end you'll 
 - [x] **1.2 Geography design:** On paper: fields, relationships, uniqueness and delete rules, endpoints and status codes.
 - [x] **1.3 Test database and Flyway setup:** Add a test schema and test profile, add Flyway, switch to `ddl-auto=validate`.
 - [x] **1.4 First CI workflow:** Build and test every pull request against a MySQL service.
-- [ ] **1.5 State persistence:** First migration, entity and repository.
+- [x] **1.5 State persistence:** First migration, entity and repository.
 - [ ] **1.6 State API:** DTOs, validation, service and CRUD endpoints.
 - [ ] **1.7 Error handling:** Consistent responses for invalid input, missing records and duplicates.
 - [ ] **1.8 Constituency persistence:** Migration, entity and the link to State.
