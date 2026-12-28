@@ -1,6 +1,8 @@
 package com.india.pollforge.geography.state;
 
-public class DuplicateStateException extends RuntimeException{
+import com.india.pollforge.common.error.DuplicateResourceException;
+
+public class DuplicateStateException extends DuplicateResourceException {
     public DuplicateStateException(String message) {
         super(message);
     }

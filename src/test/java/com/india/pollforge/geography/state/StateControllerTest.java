@@ -1,8 +1,10 @@
 package com.india.pollforge.geography.state;
 
+import com.india.pollforge.common.error.ResourceNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -133,7 +135,8 @@ public class StateControllerTest {
         mockMvc.perform(post("/api/states")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(requestJson))
-                .andExpect(status().isBadRequest()) ;
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.name").isNotEmpty());
 
         verifyNoInteractions(stateService);
     }
@@ -151,7 +154,8 @@ public class StateControllerTest {
         mockMvc.perform(post("/api/states")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestJson))
-                .andExpect(status().isBadRequest()) ;
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.code").isNotEmpty()) ;
 
         verifyNoInteractions(stateService);
     }
@@ -161,15 +165,16 @@ public class StateControllerTest {
         String requestJson = """
                 {
                  "name": "Madhya Pradesh",
-                 "code": "MP09",
-                 "type": " "
+                 "code": "MP",
+                 "type": null
                 }
                 """ ;
 
         mockMvc.perform(post("/api/states")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestJson))
-                .andExpect(status().isBadRequest()) ;
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.type").isNotEmpty());
 
         verifyNoInteractions(stateService);
     }
@@ -179,7 +184,7 @@ public class StateControllerTest {
         String requestJson = """
                 {
                  "name": "Madhya Pradesh",
-                 "code": "MP09",
+                 "code": "MP",
                  "type": "PLANET"
                 }
                 """ ;
@@ -197,15 +202,122 @@ public class StateControllerTest {
         String requestJson = """
                 {
                  "name": " ",
-                 "code": "MP09",
+                 "code": "MP"
                 }
                 """ ;
 
         mockMvc.perform(put("/api/states/1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestJson))
-                .andExpect(status().isBadRequest()) ;
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.name").isNotEmpty());
 
         verifyNoInteractions(stateService);
+    }
+
+    @Test
+    void shouldReturn404WhenStateNotFound() throws Exception {
+        when(stateService.findById(99L))
+                .thenThrow(new StateNotFoundException("State not found with id: 99")) ;
+
+        mockMvc.perform(get("/api/states/99")
+                .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value("404"))
+                .andExpect(jsonPath("$.detail").value("State not found with id: 99"));
+    }
+
+    @Test
+    void shouldReturn404WhenUnknownIdGivenForUpdate() throws Exception {
+        UpdateStateRequest updateStateRequest = new UpdateStateRequest("Madhya Pradesh", "MP") ;
+        when(stateService.updateState(99L, updateStateRequest))
+                .thenThrow(new StateNotFoundException("State not found with id: 99"));
+
+        String requestJson = """
+                {
+                 "name": "Madhya Pradesh",
+                 "code": "MP"
+                }
+                """ ;
+
+        mockMvc.perform(put("/api/states/99")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .accept(MediaType.APPLICATION_JSON)
+                        .content(requestJson))
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value("404"))
+                .andExpect(jsonPath("$.detail").value("State not found with id: 99"));;
+    }
+
+    @Test
+    void shouldReturn404WhenUnknownIdGivenForDelete() throws Exception {
+        doThrow(new StateNotFoundException("State not found with id: 99"))
+                .when(stateService).deleteState(99L) ;
+
+        mockMvc.perform(delete("/api/states/99")
+                .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value("404"))
+                .andExpect(jsonPath("$.detail").value("State not found with id: 99"));
+    }
+
+    @Test
+    void shouldReturn409WhenDuplicateStateCreated() throws Exception {
+        when(stateService.createState(new CreateStateRequest("Madhya Pradesh", "MP", StateType.STATE))).thenThrow(new DuplicateStateException("State already exists")) ;
+
+        String requestJson = """
+                {
+                 "name": "Madhya Pradesh",
+                 "code": "MP",
+                 "type": "STATE"
+                }
+                """ ;
+
+        mockMvc.perform(post("/api/states")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestJson)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isConflict())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value("409"))
+                .andExpect(jsonPath("$.detail").value("State already exists"));
+    }
+
+    @Test
+    void shouldReturn409WithSafeMessageWhenDatabaseConflict() throws Exception {
+
+        when(stateService.createState(new CreateStateRequest("Madhya Pradesh", "MP", StateType.STATE))).thenThrow(new DataIntegrityViolationException("could not execute statement; SQL [n/a]; constraint [uk_states_code]"));
+
+        String requestJson = """
+                {
+                 "name": "Madhya Pradesh",
+                 "code": "MP",
+                 "type": "STATE"
+                }
+                """ ;
+
+        mockMvc.perform(post("/api/states")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestJson)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isConflict())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value("409"))
+                .andExpect(jsonPath("$.detail").value("The operation could not be completed due to a data conflict."));
+    }
+
+    @Test
+    void shouldReturn500OnUnexpectedError() throws Exception {
+        when(stateService.findAll()).thenThrow(new RuntimeException("There is some unexpected error")) ;
+
+        mockMvc.perform(get("/api/states")
+                .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isInternalServerError())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value("500"))
+                .andExpect(jsonPath("$.detail").value("An Unexpected error occurred"));
     }
 }
